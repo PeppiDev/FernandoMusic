@@ -131,7 +131,7 @@ fun SupportWhatsNewLine(version: Int, current: Boolean, modifier: Modifier = Mod
     QuietLine(tr(R.string.support_whats_new_line), Color.White.copy(alpha = 0.7f), modifier.testTag(SupportTags.WHATS_NEW_LINE)) { SupportAsks.openKofi(uri) }
 }
 
-/** One quiet line and a text button, "Support Prism". */
+/** One quiet line and a text button, "Support FernandoMusic". */
 @Composable
 private fun QuietLine(text: String, color: Color, modifier: Modifier, onClick: () -> Unit) {
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {

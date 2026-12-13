@@ -10,7 +10,7 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 
 /**
- * "Hey Google, play … on Prism" from the phone (Assistant sends `MEDIA_PLAY_FROM_SEARCH` to an activity, and only lists
+ * "Hey Google, play … on FernandoMusic" from the phone (Assistant sends `MEDIA_PLAY_FROM_SEARCH` to an activity, and only lists
  * apps that declare it as music sources; Gemini plays from its own list of linked services, #362, so it can't reach
  * Prism whatever's declared here). No screen: the query and the voice extras
  * (what kind of thing was asked for, the artist, album or playlist made out: [VoiceSearch]) go to the playback

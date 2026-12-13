@@ -466,7 +466,7 @@ data class BehaviorPrefs(
      */
     val screenSpeed: ScreenSpeed = ScreenSpeed.PHONE,
     /**
-     * 1.8.7.6: "I've supported Prism". On, every support ask is off for good ([com.prism.music.ui.support.SupportAsks]).
+     * 1.8.7.6: "I've supported FernandoMusic". On, every support ask is off for good ([com.prism.music.ui.support.SupportAsks]).
      * Nothing checks it: it is the listener's word. Off by default, never part of a Look.
      */
     val supported: Boolean = false,
@@ -1781,24 +1781,24 @@ data class AppSettings(
     val accountEmail: String = "",
     val accountAvatar: String = "",
     // Appearance
-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val themeMode: ThemeMode = ThemeMode.LIGHT,
     val pureBlack: Boolean = false,
     val colorSource: ColorSource = ColorSource.CUSTOM,
-    val accent: Int = 0xFF3A86FF.toInt(),
+    val accent: Int = 0xFFF06292.toInt(),
     val lightStyle: LightStyle = LightStyle.SPECTRUM,
     /** The accent as picked (true), or tuned by Prism for dark and light pages (false, as before 1.7.2). */
     val accentExact: Boolean = false,
     /** A different accent on light pages; 0 = the same as [accent]. */
     val accentLight: Int = 0,
     /** The split light's colors: a [com.prism.music.ui.theme.SpectrumPresets] key, or "CUSTOM" for [spectrumStops]. */
-    val spectrumPreset: String = "PRISM",
+    val spectrumPreset: String = "MELODY",
     val spectrumStops: List<Int> = emptyList(),
     /** The split light in hard bands (as the logo's bars) instead of a blend. */
     val spectrumBands: Boolean = false,
-    val surfaceTint: SurfaceTint = SurfaceTint.AUTO,
+    val surfaceTint: SurfaceTint = SurfaceTint.CUSTOM,
     /** 0 none … 1 Prism's usual hint … 3 strong. */
-    val surfaceTintStrength: Float = 1f,
-    val surfaceColor: Int = 0xFF3A86FF.toInt(),
+    val surfaceTintStrength: Float = 2.2f,
+    val surfaceColor: Int = 0xFFFFB7CE.toInt(),
     val contrast: ContrastLevel = ContrastLevel.STANDARD,
     val artworkSwatch: ArtworkSwatch = ArtworkSwatch.VIBRANT,
     /** Keep the cover's color lively (a floor on its saturation). */
@@ -2843,7 +2843,7 @@ class SettingsRepository(
                 "performance_keeps",
                 // 1.8.9 (I55): whether Spotify's daily re-read runs on mobile data too is about data usage, not a look.
                 "spotify_mobile_data",
-                // 1.8.7.6: "I've supported Prism" is the listener's word, never a Look's.
+                // 1.8.7.6: "I've supported FernandoMusic" is the listener's word, never a Look's.
                 "supported",
                 // 1.8.7.6: where a canvas comes from (Spotify, with the listener's own sign-in), and its one-time offer.
                 "canvas_spotify_first", "canvas_spotify_offered",
@@ -4223,7 +4223,7 @@ class SettingsRepository(
         if (tiles == MenuAction.DEFAULT_TILES) it.remove(K.playerMenuTiles) else it[K.playerMenuTiles] = tiles.joinToString(",") { t -> t.name }
     }
 
-    /** Edit this menu → "Back to Prism's menu". */
+    /** Edit this menu → "Back to FernandoMusic's menu". */
     fun resetMenu() = edit { it.remove(K.playerMenuHidden); it.remove(K.playerMenuTiles) }
 
     fun setCrossfadeCurve(v: CrossfadeCurve) = edit { it[K.crossfadeCurve] = v.name }

@@ -168,7 +168,7 @@ class FloatingLyrics internal constructor(
         private fun openPrism(context: Context) {
             val open = Intent(context, com.prism.music.PrismActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            runCatching { context.startActivity(open) }.onFailure { Log.w(TAG, "couldn't open Prism: $it") }
+            runCatching { context.startActivity(open) }.onFailure { Log.w(TAG, "couldn't open FernandoMusic: $it") }
         }
     }
 
@@ -348,7 +348,7 @@ class FloatingLyrics internal constructor(
             gravity = Gravity.TOP or Gravity.LEFT
             x = start.first
             y = start.second
-            title = "Prism floating lyrics"
+            title = "FernandoMusic floating lyrics"
         }
         val added = runCatching { windows.addView(view, lp) }
         if (added.isFailure) {

@@ -138,7 +138,7 @@ fun TvRemoteSheet(tv: PrismDevice, onDismiss: () -> Unit) {
 }
 
 /**
- * "Bring your Prism to Living room TV?" (1.8.0): this phone's listening history, likes, Prism playlists and the
+ * "Bring your FernandoMusic to Living room TV?" (1.8.0): this phone's listening history, likes, Prism playlists and the
  * choices that go with them (starred artists, song versions, lyric timings, best parts, exclusions) go to the TV only
  * once the listener says yes here; their look only if they tick it. The sign-in, downloads and settings never go.
  */

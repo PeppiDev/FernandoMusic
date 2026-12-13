@@ -179,7 +179,7 @@ class SpotifyWeb(
 
     companion object {
         const val URL = "https://api-partner.spotify.com/pathfinder/v2/query"
-        /** What [SpotifyError.Unavailable] says when no known code works: the card reads "This needs a Prism update". */
+        /** What [SpotifyError.Unavailable] says when no known code works: the card reads "This needs a FernandoMusic update". */
         const val CODES_CHANGED = "Spotify changed its codes"
         private val JSON = "application/json; charset=UTF-8".toMediaType()
         private val json = Json { ignoreUnknownKeys = true }

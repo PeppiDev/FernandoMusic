@@ -11,7 +11,7 @@ import java.time.ZoneId
  *
  * Every ask shows once, has a clear no, and never comes back. Prism never contacts Ko-fi: a tap opens [KOFI_URL] in the
  * browser ([openKofi]). Nothing is recorded but each ask's "shown" mark and the day of the last ask ([SupportMarks],
- * on the phone, carried by a backup with the settings) and the switch "I've supported Prism"
+ * on the phone, carried by a backup with the settings) and the switch "I've supported FernandoMusic"
  * ([com.prism.music.data.prefs.BehaviorPrefs.supported]).
  *
  * The rules (§4.2), all in [due], a pure function tested without a screen:

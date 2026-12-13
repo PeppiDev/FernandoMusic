@@ -57,7 +57,7 @@ private val SEARCH_ROWS = listOf(SearchFilter.ALBUMS, SearchFilter.ARTISTS, Sear
 
 /**
  * Search (TV): typing on the TV's keyboard (results come as you type), or by voice (the microphone button opens the
- * TV's speech recognizer; the remote's own Assistant button works anywhere through "Play … on Prism"). The results
+ * TV's speech recognizer; the remote's own Assistant button works anywhere through "Play … on FernandoMusic"). The results
  * are the phone's Top results, leaned toward what the listener plays.
  */
 @Composable

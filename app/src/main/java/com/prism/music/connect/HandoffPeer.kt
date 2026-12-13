@@ -49,7 +49,7 @@ interface HandoffLocal {
     fun useLook(code: String, from: String): String? = tr(R.string.both_devices_need_the_latest_prism)
 
     /**
-     * "Bring your Prism" ([BringTransfer]): [from] (a paired phone) wants to bring [size] bytes here. Null to take it,
+     * "Bring your FernandoMusic" ([BringTransfer]): [from] (a paired phone) wants to bring [size] bytes here. Null to take it,
      * else why not (only a TV takes one, one at a time).
      */
     fun bringStarting(from: String, size: Long): String? = tr(R.string.both_devices_need_the_latest_prism)
@@ -94,7 +94,7 @@ sealed interface HandoffRequest {
     data class Add(val songs: List<Song>, val next: Boolean) : HandoffRequest
     data class SignIn(val values: Map<String, String>, val account: String) : HandoffRequest
     data class Look(val code: String) : HandoffRequest
-    /** "Bring your Prism": [source] for a TV paired already; [progress] = bytes the TV has, of the whole. */
+    /** "Bring your FernandoMusic": [source] for a TV paired already; [progress] = bytes the TV has, of the whole. */
     class Bring(val source: BringSource, val progress: (Long, Long) -> Unit = { _, _ -> }) : HandoffRequest
     /** Only pair (or check the pairing): nothing more. */
     data object Pair : HandoffRequest
@@ -292,7 +292,7 @@ class HandoffPeer(
             if (!ch.tv) return HandoffResult.Failed(tr(R.string.tv_not_a_tv, them))
             if (pairingKey == null) return HandoffResult.Failed(tr(R.string.tv_sign_in_pair_first, them))
         }
-        // So does the listening (1.8.0, "Bring your Prism"): only to a TV this phone was paired with before.
+        // So does the listening (1.8.0, "Bring your FernandoMusic"): only to a TV this phone was paired with before.
         if (request is HandoffRequest.Bring) {
             if (!ch.tv) return HandoffResult.Failed(tr(R.string.tv_not_a_tv, them))
             if (pairingKey == null) return HandoffResult.Failed(tr(R.string.bring_pair_first, them))

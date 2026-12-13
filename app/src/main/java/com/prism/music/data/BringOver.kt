@@ -53,7 +53,7 @@ data class BringGenre(val key: String, val genre: String?, val fetchedAt: Long)
 data class BringHistory(val songs: List<BringSong> = emptyList(), val plays: List<BringPlay> = emptyList(), val genres: List<BringGenre> = emptyList())
 
 /**
- * Everything "Bring your Prism" carries (1.8.0): [history], saved preferences of [BringOver.PREFS] (typed values, as a
+ * Everything "Bring your FernandoMusic" carries (1.8.0): [history], saved preferences of [BringOver.PREFS] (typed values, as a
  * Look's: "b:", "i:", "l:", "f:", "s:", "ss:" a JSON list), Prism's playlists, folders and saved albums ([library], the
  * library file's own format) and, if the listener chose it, their [look] (a Look code). Never the sign-in, downloads'
  * audio or the phone's settings.
@@ -69,7 +69,7 @@ class BringContent(
 data class BringMerged(val songs: Int = 0, val likes: Int = 0, val plays: Int = 0, val prefs: Int = 0, val playlists: Int = 0, val albums: Int = 0)
 
 /**
- * "Bring your Prism" (1.8.0): a phone's personal Prism, gathered for a TV ([collect]) and merged into the TV's own
+ * "Bring your FernandoMusic" (1.8.0): a phone's personal Prism, gathered for a TV ([collect]) and merged into the TV's own
  * ([merge]). Merging only adds: likes and plays join the TV's by song and time (the same play twice is one play),
  * preferences the TV has stay as they are, playlists join by id (a playlist on both keeps the copy changed last), and
  * nothing the TV has is wiped. Bringing again changes nothing that came the first time. The phone's own files (local

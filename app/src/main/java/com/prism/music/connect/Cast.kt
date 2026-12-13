@@ -387,7 +387,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
             override fun onBlockedStatusChanged(network: android.net.Network, blocked: Boolean) {
                 if (blocked == netBlocked) return
                 netBlocked = blocked
-                com.prism.music.playback.AudioDiagnostics.log("cast", if (blocked) "Android is holding Prism's network back" else "network back")
+                com.prism.music.playback.AudioDiagnostics.log("cast", if (blocked) "Android is holding FernandoMusic's network back" else "network back")
             }
         }
         if (runCatching { cm.registerDefaultNetworkCallback(cb) }.isSuccess) netWatch = cb
@@ -485,7 +485,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
      * here ([TvCast]). Pairs first if they aren't yet.
      */
     fun connectTv(d: PrismDevice) {
-        val r = Renderer("prism:${d.id ?: d.key}", d.name, "Prism", "", "prism://${d.host}:${d.port}", null, kind = RendererKind.PRISM_TV)
+        val r = Renderer("prism:${d.id ?: d.key}", d.name, "FernandoMusic", "", "prism://${d.host}:${d.port}", null, kind = RendererKind.PRISM_TV)
         when (val now = state.value) {
             is CastState.Casting -> if (now.renderer.id == r.id) return
             is CastState.Connecting -> if (now.renderer.id == r.id) return
@@ -520,7 +520,7 @@ class Cast(private val app: Application, private val c: AppContainer) : Player.L
             t.start()
             // What plays now and where: the first state was made before the connection (and any pairing's code).
             t.resync()
-            Log.i(TAG, "playing on ${d.name} (Prism TV)")
+            Log.i(TAG, "playing on ${d.name} (FernandoMusic TV)")
         }
     }
 

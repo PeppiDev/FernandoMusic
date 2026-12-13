@@ -215,7 +215,7 @@ sealed class HMsg {
     data class Look(val code: String) : HMsg()
 
     /**
-     * "Bring your Prism" (1.8.0): a phone's listening, likes and Prism playlists for a TV ([BringTransfer]), [size]
+     * "Bring your FernandoMusic" (1.8.0): a phone's listening, likes and Prism playlists for a TV ([BringTransfer]), [size]
      * bytes in [chunks] chunks, whose SHA-256 is [sha256]. The TV answers Ok (send them) or Denied.
      */
     @Serializable @SerialName("bring_begin")

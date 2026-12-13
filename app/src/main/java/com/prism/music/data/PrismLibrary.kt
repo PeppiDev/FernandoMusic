@@ -205,7 +205,7 @@ class PrismLibrary(private val dir: File) {
     fun unsavePlaylist(id: String) = change { it.copy(playlists = it.playlists.filterNot { s -> samePlaylist(s.id, id) }) }
 
     /**
-     * The library for another of the listener's devices ("Bring your Prism", 1.8.0), in this file's own format: the
+     * The library for another of the listener's devices ("Bring your FernandoMusic", 1.8.0), in this file's own format: the
      * phone's files leave their playlists (their names never go).
      */
     fun forBringing(): String {

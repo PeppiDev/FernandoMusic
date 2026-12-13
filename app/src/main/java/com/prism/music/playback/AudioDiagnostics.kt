@@ -162,7 +162,7 @@ object AudioDiagnostics {
         }.getOrElse { "(couldn't read logcat: $it)" }
         out.writeText(
             buildString {
-                append("Prism playback diagnostics\n").append(about).append("\n\n")
+                append("FernandoMusic playback diagnostics\n").append(about).append("\n\n")
                 append("===== Log =====\n").append(runCatching { file?.readText() }.getOrNull() ?: "(empty)").append('\n')
                 // Crashes kept on the phone (CrashLog), newest first: the details of a crash that happened before now.
                 val crashes = com.prism.music.CrashLog.text(context)
@@ -198,7 +198,7 @@ object AudioDiagnostics {
         val thermal = if (Build.VERSION.SDK_INT >= 29 && power != null) power.currentThermalStatus else null
         return buildString {
             append("Phone: ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT}), ${phoneStrainHeader(powerSave, thermal)}\n")
-            append("Prism: ${com.prism.music.BuildConfig.VERSION_NAME} (${com.prism.music.BuildConfig.VERSION_CODE}) ${com.prism.music.BuildConfig.APPLICATION_ID}\n")
+            append("FernandoMusic: ${com.prism.music.BuildConfig.VERSION_NAME} (${com.prism.music.BuildConfig.VERSION_CODE}) ${com.prism.music.BuildConfig.APPLICATION_ID}\n")
             val metered = c.app.getSystemService(android.net.ConnectivityManager::class.java)?.isActiveNetworkMetered
             // #372, #373, #377: with no secrets in it (cookie names, never their values).
             append("Account: ${com.prism.music.data.innertube.AccountSummary.of(s.cookie, s.authUser, s.dataSyncId, s.visitorData, s.behavior.accountSavedAt)}; YouTube takes requests as: ${c.innerTube.seen.value?.text ?: "not asked yet"}\n")

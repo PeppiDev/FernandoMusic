@@ -356,7 +356,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
         carLyrics.start()
         session = MediaLibrarySession.Builder(this, sessionPlayer, LibraryCallback())
             // #569: each icon's service has a session id of its own, so two alive at once can never throw "Session ID must
-            // be unique" (which closed Prism). Media3's default is "" for every one.
+            // be unique" (which closed FernandoMusic). Media3's default is "" for every one.
             .setId(this::class.java.name)
             // Covers for the notification, lock screen and car come through Prism's image loader, so saved ones show offline (#54).
             // Each request gets a fresh copy: a ROM that recycles the session's cover can't crash the next update (#594).
@@ -791,7 +791,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     // I85: it has the same renderers, Prism's ALAC decoder after the phone's. If the phone's fails here
                     // first (a skip-blend's head), the blend gives up as on any error and the fallback is on from then.
                     override fun onPlayerError(eventTime: AnalyticsListener.EventTime, error: PlaybackException) {
-                        if (AlacFallback.takeOver(error)) AudioDiagnostics.log("error", "the second player's ALAC decoder failed (${error.errorCodeName}): Prism's own decoder plays ALAC from now on")
+                        if (AlacFallback.takeOver(error)) AudioDiagnostics.log("error", "the second player's ALAC decoder failed (${error.errorCodeName}): FernandoMusic's own decoder plays ALAC from now on")
                     }
                 })
                 // The ending song in the key it was playing in (Sing): the blend used to drop back to the original key.
@@ -900,7 +900,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             flushPlayTime()
             saveEpisodePosition()
             android.util.Log.i("PrismControl", "swiped away while paused: stopping, notification closed until something plays")
-            AudioDiagnostics.log("control", "swiped away while paused: Prism stops until something plays")
+            AudioDiagnostics.log("control", "swiped away while paused: FernandoMusic stops until something plays")
             setNotificationClosed(true)
             player.stop()
             stopSelf()
@@ -1232,7 +1232,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
     private fun closedFromNotification() {
         if (player.isPlaying) return
         android.util.Log.i("PrismControl", "the notification was swiped away: stopping until something plays")
-        AudioDiagnostics.log("control", "the notification was swiped away: Prism stops until something plays")
+        AudioDiagnostics.log("control", "the notification was swiped away: FernandoMusic stops until something plays")
         setNotificationClosed(true)
         flushPlayTime()
         saveEpisodePosition()
@@ -1443,7 +1443,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             val alacKey = "alac:$id"
             if (alacKey !in retries && AlacFallback.takeOver(error)) {
                 retries[alacKey] = 1
-                AudioDiagnostics.log("error", "$id: this phone's ALAC decoder failed (${error.errorCodeName}): Prism's own decoder plays it")
+                AudioDiagnostics.log("error", "$id: this phone's ALAC decoder failed (${error.errorCodeName}): FernandoMusic's own decoder plays it")
                 playOnFrom(idx, id, player.currentPosition)
                 return
             }
@@ -1868,7 +1868,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                 val after = com.prism.music.data.PlayCount.accountAfterMs(c.settings.current.behavior)
                 if (after > 0) while (trackedSong?.id == song.id && heardMs() < after) delay(500)
                 // #296: nothing goes to the account's history while history is paused.
-                if (com.prism.music.data.HistoryPause.paused(c.settings.current.behavior)) AudioDiagnostics.log("history", "${song.id}: not sent: history is paused in Prism")
+                if (com.prism.music.data.HistoryPause.paused(c.settings.current.behavior)) AudioDiagnostics.log("history", "${song.id}: not sent: history is paused in FernandoMusic")
                 if (trackedSong?.id == song.id && !com.prism.music.data.HistoryPause.paused(c.settings.current.behavior)) {
                     withContext(Dispatchers.IO) {
                         val sent = runCatching { c.ytm.registerPlayback(ex, song.id) }.getOrDefault(false)
@@ -1920,7 +1920,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             // With no repeats on, a wider draw: most of Prism's best picks for a song may well have played by now.
             suspend fun ownRadio(): List<com.prism.music.data.foryou.LocalRadio.Pick> = runCatching {
                 withContext(Dispatchers.IO) { c.yourMusic.radio(seeds, existing, if (noRepeats) 60 else 15, offlineOnly = offline) }
-            }.onFailure { android.util.Log.w("PrismRadio", "Prism radio failed", it) }.getOrNull().orEmpty()
+            }.onFailure { android.util.Log.w("PrismRadio", "FernandoMusic radio failed", it) }.getOrNull().orEmpty()
                 .let { picks -> if (noRepeats) picks.filter { !session.has(it.song) }.take(15) else picks }
             val ownPicks = if (!useYours) emptyList() else ownRadio()
             // "Your music": YouTube only fills in when your own music has too little to follow with.
@@ -3432,7 +3432,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
             startPositionMs: Long,
         ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> = scope.future {
             val single = mediaItems.singleOrNull()
-            // "Hey Google, play … on Prism" (the phone's VoicePlayActivity, or the car's voice button through the
+            // "Hey Google, play … on FernandoMusic" (the phone's VoicePlayActivity, or the car's voice button through the
             // session's play-from-search): words and voice extras instead of an id.
             if (single != null && single.mediaId.isBlank() && single.toSong() == null) {
                 return@future playVoice(mediaSession, controller, single.requestMetadata.searchQuery, single.requestMetadata.extras)
@@ -3602,7 +3602,7 @@ open class PlaybackService : MediaLibraryService(), Player.Listener {
                     outputSampleRate = audioTrackConfig.sampleRate,
                     offload = audioTrackConfig.offload,
                     spatializer = c.settings.current.let { s ->
-                        if (s.spatial) "Prism Spatial · ${(s.spatialAmount * 100).roundToInt()}%" else "Off"
+                        if (s.spatial) "FernandoMusic Spatial · ${(s.spatialAmount * 100).roundToInt()}%" else "Off"
                     },
                 )
             }

@@ -7,7 +7,7 @@ import com.prism.music.data.model.AlbumRef
 import com.prism.music.data.model.Song
 
 /**
- * "Open with Prism" (1.8.5, Reddit): an audio file opened from a file manager or a chat plays in Prism as a one-song
+ * "Open with FernandoMusic" (1.8.5, Reddit): an audio file opened from a file manager or a chat plays in Prism as a one-song
  * queue, straight from the file it came as (nothing is copied, no storage permission is asked for: the opener's read
  * grant is enough). It's a local song ([Song.isLocal]) whose id carries the file's address, so the player finds it the
  * way it finds Local music's files ([LocalMusic.uriFor]).
@@ -25,7 +25,7 @@ object OpenedAudio {
     }
 
     /**
-     * Another app can name Prism's own files to it ("file:///data/data/<Prism>/…", or a content:// address on one of
+     * Another app can name Prism's own files to it ("file:///data/data/<FernandoMusic>/…", or a content:// address on one of
      * Prism's own providers): Prism would read them with its own rights and keep the address in its queue and history.
      * True for those, which are never opened.
      */

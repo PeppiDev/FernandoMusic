@@ -77,7 +77,7 @@ class NormalizerProcessor : BaseAudioProcessor() {
 
     companion object {
         /**
-         * Prism's own volume (GitHub #116: "Prism's own volume" under the player), on top of each song's gain in every
+         * Prism's own volume (GitHub #116: "FernandoMusic's own volume" under the player), on top of each song's gain in every
          * player (the crossfade's ending song too), so the phone's media volume isn't touched. 1 is full, as before.
          */
         @Volatile var appVolume = 1f

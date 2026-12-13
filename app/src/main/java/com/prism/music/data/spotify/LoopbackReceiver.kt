@@ -14,8 +14,8 @@ import java.net.SocketTimeoutException
  */
 class LoopbackReceiver(
     private val backTo: String,
-    private val message: String = "Spotify answered. You can go back to Prism.",
-    private val link: String = "Back to Prism",
+    private val message: String = "Spotify answered. You can go back to FernandoMusic.",
+    private val link: String = "Back to FernandoMusic",
     port: Int = 0,
 ) : Closeable {
     private val server = ServerSocket().apply {

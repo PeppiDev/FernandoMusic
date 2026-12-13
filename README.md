@@ -1,5 +1,42 @@
 <div align="center">
 
+<img src="docs/fernando-icon.png" width="128" alt="FernandoMusic icon">
+
+# FernandoMusic
+
+A personal fork of [Prism](https://github.com/Yigder/Prism) by Yigder: a free YouTube Music app for Android.<br>
+Pastel pink (My Melody style) theme by default.
+
+</div>
+
+## What changes from Prism
+
+- Name: **FernandoMusic** everywhere in the app (all languages).
+- App ID `com.fernando.music`, so it installs side by side with Prism.
+- Own launcher icon (Settings → Appearance → App icon → Classic).
+- Default look: light mode, pink accent, a new pastel pink and lavender light ("Melody") and pink-tinted pages.
+  Everything can still be changed in Settings → Appearance → Color.
+- In-app updates check this repository's releases (attach any `.apk` to a release tagged `vX.Y.Z`).
+
+## Build
+
+```sh
+echo "sdk.dir=$HOME/Android/Sdk" > local.properties
+./gradlew :app:assembleRelease   # signed with the debug key unless keystore.properties exists
+```
+
+The APK ends up in `app/build/outputs/apk/`.
+
+## License
+
+GPL-3.0-or-later, like Prism. All credit for the app goes to Prism's authors; see [the original README](#original-prism-readme) below.
+
+---
+
+## Original Prism README
+
+<div align="center">
+
 <img src="docs/screenshots/icon.png" width="96" alt="Prism app icon">
 
 # Prism

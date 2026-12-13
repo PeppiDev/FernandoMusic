@@ -15,6 +15,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Prism"
+rootProject.name = "FernandoMusic"
 include(":app")
 include(":baselineprofile")

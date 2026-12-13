@@ -221,7 +221,7 @@ class PrismApp : Application(), coil3.SingletonImageLoader.Factory {
         container.scope.launch {
             kotlinx.coroutines.delay(10_000)
             if (com.prism.music.playback.AudioDiagnostics.enabled) AppLanguage.takeRestartNote(this@PrismApp)
-                ?.let { com.prism.music.playback.AudioDiagnostics.log("language", "Prism restarted for a language change at $it") }
+                ?.let { com.prism.music.playback.AudioDiagnostics.log("language", "FernandoMusic restarted for a language change at $it") }
         }
         // How the last run ended, when it wasn't a Java crash (killed for memory, ANR, native crash: #103), off the
         // main thread (an ANR's trace can be large).
@@ -774,7 +774,7 @@ class AppContainer(val app: Application) {
     val eqPresets by lazy { com.prism.music.data.prefs.EqPresetStore(app) }
     val headphoneEq by lazy { com.prism.music.data.HeadphoneEq(app, http, scope, player.preferredOutput) }
 
-    /** "Listening to Prism" on the listener's Discord profile, when they've turned it on (Settings → Discord). */
+    /** "Listening to FernandoMusic" on the listener's Discord profile, when they've turned it on (Settings → Discord). */
     val discord = com.prism.music.playback.DiscordPresence(app, http, scope)
     init {
         scope.launch {

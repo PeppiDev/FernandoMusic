@@ -6,7 +6,7 @@ import kotlinx.serialization.json.Json
 
 /**
  * The Supporters list (plan-1.8.7.6 §4.3), shipped inside the app as `assets/supporters.json`: names only, in the order
- * people first supported. [members] (monthly "Prism Supporter" members) are listed first, under their own heading.
+ * people first supported. [members] (monthly "FernandoMusic Supporter" members) are listed first, under their own heading.
  * Only public donations, and only names the owner approved for the release; nothing is ever fetched.
  */
 @Serializable

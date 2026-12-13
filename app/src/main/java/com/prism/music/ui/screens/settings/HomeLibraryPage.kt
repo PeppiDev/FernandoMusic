@@ -304,7 +304,7 @@ private val libraryViewTabs: List<Triple<String, Int, (LibraryViews) -> LibraryV
 /** What is ticked, in words, for a reset line. */
 private fun shownWords(labels: List<String>): String = labels.joinToString(" · ").ifEmpty { tr(R.string.none) }
 
-/** A reset line's words for a list kept in a sheet: "Changed", and "As Prism comes" for [default]. */
+/** A reset line's words for a list kept in a sheet: "Changed", and "As FernandoMusic comes" for [default]. */
 internal fun <T> asPrismComes(default: T): (T) -> String = { if (it == default) tr(R.string.hl_as_prism_comes) else tr(R.string.changed) }
 
 private fun replayCardStyle(s: AppSettings): ReplayCardStyle = ReplayCardStyle.entries.firstOrNull { it.name == s.replayCard } ?: ReplayCardStyle.WASH

@@ -8,7 +8,7 @@ import java.security.MessageDigest
 import java.util.Base64
 
 /**
- * What a phone brings to a TV ("Bring your Prism", 1.8.0): [size] bytes (a bundle in the backup's format,
+ * What a phone brings to a TV ("Bring your FernandoMusic", 1.8.0): [size] bytes (a bundle in the backup's format,
  * [com.prism.music.data.Backup.bringBundle]) whose SHA-256 is [sha256], read from [open].
  */
 class BringSource(val size: Long, val sha256: String, val open: () -> InputStream) {
@@ -18,7 +18,7 @@ class BringSource(val size: Long, val sha256: String, val open: () -> InputStrea
 }
 
 /**
- * "Bring your Prism" over a link ([HandoffPeer]), after both sides proved the pairing, every line sealed: Begin (size,
+ * "Bring your FernandoMusic" over a link ([HandoffPeer]), after both sides proved the pairing, every line sealed: Begin (size,
  * SHA-256, how many chunks), numbered chunks of at most [CHUNK] bytes each answered by the TV, then End. The TV writes
  * the chunks to a file of its own, checks the size and the hash, and only then merges it in ([HandoffLocal.bringArrived]);
  * anything else (a line that doesn't open, a chunk out of turn, too much, a dropped connection) ends it with nothing

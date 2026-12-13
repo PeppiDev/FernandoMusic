@@ -428,7 +428,7 @@ fun LibraryScreen(bottomPadding: Dp) {
     val spotifyFilling by c.spotify.playlistFilling.collectAsState()
     val spotifyBringing by c.spotify.followedBringing.collectAsState()
     val myPlaylists = remember(playlists, prismLists, savedPlaylists, shadowedCopies, settings.isLoggedIn, spotifyMirrored, spotifyFilling) {
-        // A Spotify playlist (1.8.1) says so where Prism's own say "Prism playlist"; one still being matched says how far.
+        // A Spotify playlist (1.8.1) says so where Prism's own say "FernandoMusic playlist"; one still being matched says how far.
         prismLists.filterNot { it.id in shadowedCopies }.map { l -> l.item().let {
             if (!c.spotify.isSpotifyPlaylist(l.id)) it
             else it.copy(subtitle = spotifyFilling[l.id]?.let { f -> tr(R.string.spot_playlist_syncing, f.done, f.total) }

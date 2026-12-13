@@ -55,10 +55,10 @@ abstract class ReplayWidgetProvider : AppWidgetProvider() {
     override fun onDisabled(context: Context) = ReplayWidgets.unscheduleIfNone(context)
 }
 
-/** "Prism · Top song": the top song alone (2×2; made 4 wide, it shows the artist too). */
+/** "FernandoMusic · Top song": the top song alone (2×2; made 4 wide, it shows the artist too). */
 class ReplayWidget : ReplayWidgetProvider()
 
-/** "Prism · Replay": the top song and the top artist side by side (4×2). */
+/** "FernandoMusic · Replay": the top song and the top artist side by side (4×2). */
 class ReplayWideWidget : ReplayWidgetProvider()
 
 /** This week's top song and artist (none: nothing played), and the artist's photo when one is stored. */

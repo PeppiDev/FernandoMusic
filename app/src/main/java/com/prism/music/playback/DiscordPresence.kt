@@ -32,7 +32,7 @@ import okhttp3.WebSocket
 import okhttp3.WebSocketListener
 
 /**
- * Discord Rich Presence: "Listening to Prism" with the song, artist and a progress bar on the listener's Discord
+ * Discord Rich Presence: "Listening to FernandoMusic" with the song, artist and a progress bar on the listener's Discord
  * profile. Discord has no Android SDK for this, so (as other Android music players do) Prism connects to Discord's
  * gateway as the listener, with the session from signing in to Discord inside Prism, and only ever updates the
  * presence. Off until the listener turns it on; the session stays on this phone (`discord` prefs, never in backups)
@@ -129,7 +129,7 @@ class DiscordPresence(
     private val art = java.util.concurrent.ConcurrentHashMap<String, String>()
 
     private fun activity(song: Song, positionMs: Long, durationMs: Long): JsonObject = buildJsonObject {
-        put("name", "Prism")
+        put("name", "FernandoMusic")
         // 2: "Listening to", as music apps show.
         put("type", 2)
         // The cover: Discord only shows pictures for an application's activity, through its media proxy (an
@@ -309,7 +309,7 @@ class DiscordPresence(
         const val MAX_TRIES = 3
 
         /**
-         * Prism's Discord application (Discord Developer Portal → New Application "Prism" → Application ID). It names
+         * Prism's Discord application (Discord Developer Portal → New Application "FernandoMusic" → Application ID). It names
          * the activity and lets Discord show song covers; blank sends the status without a picture.
          */
         const val APP_ID = "1562457091980132382"

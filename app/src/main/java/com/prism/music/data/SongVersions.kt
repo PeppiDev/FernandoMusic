@@ -31,7 +31,7 @@ class SongVersions(private val prefs: SharedPreferences) {
 
     init { shared = this }
 
-    /** Reads the picks again (after "Bring your Prism" merged a phone's in, 1.8.0). */
+    /** Reads the picks again (after "Bring your FernandoMusic" merged a phone's in, 1.8.0). */
     fun reload() { _picks.value = read(); shownPicks.value = _picks.value }
 
     /** The recording that plays for [songId], or null for its own. */

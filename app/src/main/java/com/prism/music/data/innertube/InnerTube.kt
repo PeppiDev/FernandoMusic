@@ -322,7 +322,7 @@ class InnerTube(
         val now = YouTubeSeen.of(answer)
         if (now.signedIn == null || now == seen.value) return
         seen.value = now
-        runCatching { com.prism.music.playback.AudioDiagnostics.log("account", "YouTube takes Prism's requests as: ${now.text}") }
+        runCatching { com.prism.music.playback.AudioDiagnostics.log("account", "YouTube takes FernandoMusic's requests as: ${now.text}") }
     }
 
     /**

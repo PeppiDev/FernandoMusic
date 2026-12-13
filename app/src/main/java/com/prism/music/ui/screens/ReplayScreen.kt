@@ -1026,7 +1026,7 @@ private fun Modifier.recordCard(layer: GraphicsLayer, bg: Color, widthPx: Int = 
     drawContent()
 }
 
-/** The share button of a section: the section's picture, with "My Prism Replay · [title] · [period]" beside it. */
+/** The share button of a section: the section's picture, with "My FernandoMusic Replay · [title] · [period]" beside it. */
 @Composable
 private fun SectionShare(layer: GraphicsLayer, title: String, period: Period, tag: String, modifier: Modifier) {
     val context = LocalContext.current

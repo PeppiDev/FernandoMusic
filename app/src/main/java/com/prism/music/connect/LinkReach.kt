@@ -11,7 +11,7 @@ import java.net.SocketTimeoutException
 
 /**
  * Reaching another Prism on the Wi-Fi (1.8.1, Reddit: a phone listed "Dr.'s Google TV Streamer", said "One moment…",
- * then "Couldn't reach … Is Prism open there, on the same Wi-Fi?"). A Prism found on the Wi-Fi can answer on several
+ * then "Couldn't reach … Is FernandoMusic open there, on the same Wi-Fi?"). A Prism found on the Wi-Fi can answer on several
  * addresses (IPv4 and IPv6, its Wi-Fi and its Ethernet, a TV's Thread radio), and the phone kept just one: the first
  * IPv4 address, or on Android 13 and older the one address Android's lookup gave, often an IPv6 link-local one that can't
  * be connected to as it came. Now every address is kept, the likeliest first, and each is tried in turn; and when none

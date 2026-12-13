@@ -143,7 +143,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
         http.newBuilder().followRedirects(false).followSslRedirects(false).build().newCall(req).execute().use { r ->
             val version = versionFromLatestRedirect(r.header("Location")) ?: return@use false
             prefs.edit().putString("latest_version", version)
-                .putString("latest_url", "https://github.com/$REPO/releases/download/v$version/Prism.apk")
+                .putString("latest_url", "https://github.com/$REPO/releases/download/v$version/FernandoMusic.apk")
                 .putLong("checked_at", System.currentTimeMillis()).apply()
             _available.value = saved()
             true
@@ -255,7 +255,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
         out.use { o -> apk.inputStream().use { it.copyTo(o) } }
     }
 
-    /** Android's "uninstall Prism?" prompt. */
+    /** Android's "uninstall FernandoMusic?" prompt. */
     fun uninstallIntent(): Intent = Intent(Intent.ACTION_DELETE, Uri.parse("package:${context.packageName}"))
 
     /** Android's "install this update?" screen while it waits for the listener (shown again on a tap, #278). */
@@ -383,7 +383,7 @@ class UpdateChecker(private val context: Context, private val http: OkHttpClient
     enum class InstallStep { START, WAIT, REOPEN }
 
     companion object {
-        const val REPO = "Yigder/Prism"
+        const val REPO = "PeppiDev/FernandoMusic"
 
         /** How long between background checks (#278: was six hours). */
         const val CHECK_EVERY_MS = 3_600_000L

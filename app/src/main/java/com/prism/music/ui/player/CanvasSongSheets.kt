@@ -65,8 +65,8 @@ import okhttp3.Request
  */
 
 /**
- * "Prism Canvas" (the loop from the song's music video) or "Animated cover" for this song, on or off: a switch to a
- * screen reader ("Prism Canvas, On").
+ * "FernandoMusic Canvas" (the loop from the song's music video) or "Animated cover" for this song, on or off: a switch to a
+ * screen reader ("FernandoMusic Canvas, On").
  */
 internal fun canvasToggleItem(
     on: Boolean,
@@ -77,13 +77,13 @@ internal fun canvasToggleItem(
 ): ActionItem = ActionItem(icon, label, value = value, active = on, keepOpen = true, toggle = on, onClick = onToggle)
 
 /**
- * What "Spotify canvas" and "Prism Canvas" show for a song that has both (owner, 2026-11-16): only the one that plays
- * is checked. [coverOff] is "Spotify canvas" switched off for the song, [loopOff] "Prism Canvas".
+ * What "Spotify canvas" and "FernandoMusic Canvas" show for a song that has both (owner, 2026-11-16): only the one that plays
+ * is checked. [coverOff] is "Spotify canvas" switched off for the song, [loopOff] "FernandoMusic Canvas".
  */
 internal data class CanvasPair(val spotify: Boolean, val prism: Boolean)
 
 /**
- * "Spotify canvas" and "Prism Canvas" for one song (owner, 2026-11-16: with Spotify canvas selected, Prism Canvas
+ * "Spotify canvas" and "FernandoMusic Canvas" for one song (owner, 2026-11-16: with Spotify canvas selected, Prism Canvas
  * reads as unchecked). [coverOff] / [loopOff] are the song's own switches, [now] what a song with both shows.
  */
 internal fun canvasPairShown(coverOff: Boolean, loopOff: Boolean, now: CanvasSource): CanvasPair = CanvasPair(

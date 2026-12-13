@@ -72,7 +72,7 @@ class LyricsToFiles(private val context: Context, private val c: AppContainer) {
         }.awaitAll().filterNotNull()
     }
 
-    /** Android's own "allow Prism to modify these files?" (Android 11+), for every file at once. */
+    /** Android's own "allow FernandoMusic to modify these files?" (Android 11+), for every file at once. */
     fun writeRequest(items: List<Item>): IntentSender? =
         if (Build.VERSION.SDK_INT >= 30) MediaStore.createWriteRequest(context.contentResolver, items.map { it.target.uri }).intentSender else null
 

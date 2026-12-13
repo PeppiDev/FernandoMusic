@@ -89,11 +89,11 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
 
     override val name: String
         get() {
-            val label = runCatching { app.applicationInfo.loadLabel(app.packageManager).toString() }.getOrDefault("Prism")
+            val label = runCatching { app.applicationInfo.loadLabel(app.packageManager).toString() }.getOrDefault("FernandoMusic")
             val who = c.displayName(first = true)
-            val base = if (who.isNotBlank()) "$who's ${Build.MODEL}" else Build.MODEL ?: "Prism"
+            val base = if (who.isNotBlank()) "$who's ${Build.MODEL}" else Build.MODEL ?: "FernandoMusic"
             // Two copies of Prism on one phone (a test copy beside the real one) need telling apart.
-            return if (label != "Prism") "$base ($label)" else base
+            return if (label != "FernandoMusic") "$base ($label)" else base
         }
 
     // ------------------------------------------------------------ Pairings
@@ -325,7 +325,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
     // ------------------------------------------------------------ Bring your Prism (1.8.0), the phone's side
 
     private val _bringAsk = MutableStateFlow<PrismDevice?>(null)
-    /** A TV to offer "Bring your Prism" to (after pairing with it, or signing it in): asked first ([HandoffDialogs]). */
+    /** A TV to offer "Bring your FernandoMusic" to (after pairing with it, or signing it in): asked first ([HandoffDialogs]). */
     val bringAsk: StateFlow<PrismDevice?> = _bringAsk.asStateFlow()
     fun askBring(d: PrismDevice?) { _bringAsk.value = d }
 
@@ -787,7 +787,7 @@ class Handoff(private val app: Application, private val c: AppContainer) : Hando
         const val PORT = 47321
         private const val SERVICE_LABEL = "_prismconnect"
         private const val SERVICE = "$SERVICE_LABEL._tcp"
-        private const val NAME_PREFIX = "Prism · "
+        private const val NAME_PREFIX = "FernandoMusic · "
         private const val NOTIFY_ID = 4701
         /** The sign-in's own settings (as the backup's "Accounts" part): all a phone sends a TV. */
         val SIGN_IN_KEYS = setOf("cookie", "visitor_data", "data_sync_id", "auth_user", "account_name", "account_email", "account_avatar")

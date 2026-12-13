@@ -33,7 +33,7 @@ class Exclusions(context: Context) {
     private val _songs = MutableStateFlow(load(SONGS))
     val songs: StateFlow<List<Excluded>> = _songs
 
-    /** Reads them again (after "Bring your Prism" merged a phone's in, 1.8.0). */
+    /** Reads them again (after "Bring your FernandoMusic" merged a phone's in, 1.8.0). */
     fun reload() {
         _artists.value = load(ARTISTS)
         _playlists.value = load(PLAYLISTS)

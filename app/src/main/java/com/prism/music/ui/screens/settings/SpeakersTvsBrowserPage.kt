@@ -116,7 +116,7 @@ fun SpeakersTvsBrowserPage(bottomPadding: Dp, find: String? = null, showBack: Bo
 
 // ---------------------------------------------------------------------------- Prism on a TV
 
-/** "Share Prism with a TV": on only while the page is open (the switch isn't kept), see [rememberTvShare]. */
+/** "Share FernandoMusic with a TV": on only while the page is open (the switch isn't kept), see [rememberTvShare]. */
 private class TvShare(val share: TvInstall) {
     var on by mutableStateOf(false)
     var failed by mutableStateOf(false)
@@ -158,7 +158,7 @@ private fun rememberTvShare(): TvShare {
     return tv
 }
 
-/** How long "Share Prism with a TV" goes on with Prism put away (a TV part-way through taking it finishes). */
+/** How long "Share FernandoMusic with a TV" goes on with Prism put away (a TV part-way through taking it finishes). */
 private const val SHARE_AWAY_MS = 2 * 60_000L
 
 /** Copies a text and says so. */
@@ -372,7 +372,7 @@ val speakersTvsBrowserIndex: List<SettingEntry> by lazy {
             SettingEntry(page, browser, tr(R.string.pairing_code), tr(R.string.web_remote_pair_code_browser), shown = tr(R.string.browser_pairing_code), needs = webRemote),
             SettingEntry(page, browser, tr(R.string.cn_paired_browsers), tr(R.string.cn_paired_keywords), needs = webRemote),
             SettingEntry(page, browser, tr(R.string.unpair_all_browsers), tr(R.string.web_remote_forget_browsers), needs = webRemote),
-            // "Move music between your Prism devices" was the switch's second line.
+            // "Move music between your FernandoMusic devices" was the switch's second line.
             SettingEntry(
                 page, handoff, tr(R.string.available_for_handoff),
                 tr(R.string.move_playback_another_device_tablet_phone) + " " + tr(R.string.move_music_between_your_prism_devices),

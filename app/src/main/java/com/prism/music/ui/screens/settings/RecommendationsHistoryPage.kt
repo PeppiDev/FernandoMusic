@@ -48,7 +48,7 @@ private fun tuneSnap(v: Float) = if (abs(v) < 0.05f) 0f else v
 /** "Off", or "Paused until 3:05 PM": what the Pause history row says. */
 private fun pauseText(until: Long): String = if (HistoryPause.isPaused(until)) tr(R.string.hist_paused_line, pausedUntilText(until)) else tr(R.string.off)
 
-/** What Replay counts, in words: Prism's own plays always, then each history that is switched on ("Plays in Prism · Spotify"). */
+/** What Replay counts, in words: Prism's own plays always, then each history that is switched on ("Plays in FernandoMusic · Spotify"). */
 private fun countedText(sources: Set<ImportSource>): String =
     (listOf(tr(R.string.imp_prism_plays)) + ImportSource.entries.filter { it in sources }.map { it.label }).joinToString(" · ")
 

@@ -15,7 +15,7 @@ import com.prism.music.R
 import com.prism.music.container
 
 /**
- * The "Prism" Quick Settings tile (1.7.8, Reddit): play or pause what Prism has lined up, with the song under its
+ * The "FernandoMusic" Quick Settings tile (1.7.8, Reddit): play or pause what Prism has lined up, with the song under its
  * name; lit while it plays. With nothing lined up (or Prism not running) a tap opens Prism. Holding it opens Prism too
  * (Android's tile long press, PrismActivity's QS_TILE_PREFERENCES filter).
  */

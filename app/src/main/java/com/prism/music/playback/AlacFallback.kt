@@ -219,7 +219,7 @@ class AlacFallbackRenderer(handler: Handler?, listener: AudioRendererEventListen
     }
 
     override fun createDecoder(format: Format, cryptoConfig: CryptoConfig?): AlacDecoder =
-        AlacDecoder(AlacConfig.of(format) ?: throw AlacDecoderException("Not an ALAC track Prism's decoder plays: ${format.sampleMimeType}"), format.maxInputSize)
+        AlacDecoder(AlacConfig.of(format) ?: throw AlacDecoderException("Not an ALAC track FernandoMusic's decoder plays: ${format.sampleMimeType}"), format.maxInputSize)
 
     override fun getOutputFormat(decoder: AlacDecoder): Format = decoder.config.pcmFormat()
 

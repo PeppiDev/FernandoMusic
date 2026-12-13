@@ -183,6 +183,8 @@ object SpectrumPresets {
 
     val all = listOf(
         Preset("PRISM", tr(R.string.app_name), PRISM_LIGHT.colors.map { it.second }),
+        // FernandoMusic: soft pastel pinks with a touch of lavender, the default light.
+        Preset("MELODY", tr(R.string.melody), c(0xFFFF9EBB, 0xFFFFB7CE, 0xFFF8A5C2, 0xFFE8B4E6, 0xFFFFC2D6)),
         Preset("SUNSET", tr(R.string.sunset), c(0xFFD4418E, 0xFFFF5F6D, 0xFFFF9966, 0xFFFFC371)),
         Preset("OCEAN", tr(R.string.ocean), c(0xFF2B59FF, 0xFF2FA8FF, 0xFF2BD9E8, 0xFF7CF5C8)),
         Preset("AURORA", tr(R.string.aurora), c(0xFF3DDC97, 0xFF36E2D2, 0xFF5A8BFF, 0xFFB15CFF)),

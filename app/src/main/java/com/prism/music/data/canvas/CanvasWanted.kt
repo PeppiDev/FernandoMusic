@@ -109,7 +109,7 @@ fun spotifyCanvasOn(settings: AppSettings, session: Boolean): Boolean = settings
 
 /**
  * 1.8.7.6 (owner, 2026-11-16): beside Spotify's canvas, "When a song has both: music video first" does not put the video
- * first. Spotify's canvas is tried first for every song, and only the song's own choice (the ⋯ menu's "Prism Canvas" or
+ * first. Spotify's canvas is tried first for every song, and only the song's own choice (the ⋯ menu's "FernandoMusic Canvas" or
  * "Use:") shows its video's loop instead. These are [settings] as they count beside Spotify's canvas.
  */
 fun spotifyBeforeVideo(settings: AppSettings): AppSettings =

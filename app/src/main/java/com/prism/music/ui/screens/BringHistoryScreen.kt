@@ -95,7 +95,7 @@ internal fun broughtMessage(stats: HistoryImporter.Stats?): String {
 
 /**
  * What Bring your history says when a picked file is looked at, or null to show what's in it. A Takeout history that
- * was read but had no YouTube Music plays says so, with how many entries it read, rather than "nothing Prism can bring".
+ * was read but had no YouTube Music plays says so, with how many entries it read, rather than "nothing FernandoMusic can bring".
  */
 internal fun pickedMessage(p: ImportPreview?): String? = when {
     p == null -> tr(R.string.imp_nothing_found)

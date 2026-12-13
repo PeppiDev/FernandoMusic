@@ -4,7 +4,7 @@ import android.os.Bundle
 import android.provider.MediaStore
 
 /**
- * What a spoken "play … on Prism" asks for (1.8.1, Reddit: Android Auto's voice button did nothing for Prism). The
+ * What a spoken "play … on FernandoMusic" asks for (1.8.1, Reddit: Android Auto's voice button did nothing for Prism). The
  * Assistant and Gemini send the words they heard ([MediaStore.EXTRA_MEDIA_FOCUS] says what kind of thing they took it for,
  * with the artist, album, title, genre or playlist they made out beside it), to the phone's activity or, in the car, to
  * the media session. Before, every request was looked up as a song: "play Taylor Swift" played one song, "play my liked
@@ -14,7 +14,7 @@ sealed interface VoiceRequest {
     /** Shuffle what's found ("shuffle my liked songs"). */
     val shuffle: Boolean
 
-    /** "Play music on Prism": nothing named, so carry on with the last queue. */
+    /** "Play music on FernandoMusic": nothing named, so carry on with the last queue. */
     data object Resume : VoiceRequest { override val shuffle = false }
 
     /** "Play my liked songs". */
@@ -48,7 +48,7 @@ object VoiceSearch {
     const val FOCUS_SONG = MediaStore.Audio.Media.ENTRY_CONTENT_TYPE
     const val FOCUS_PLAYLIST = MediaStore.Audio.Playlists.ENTRY_CONTENT_TYPE
     const val FOCUS_GENRE = MediaStore.Audio.Genres.ENTRY_CONTENT_TYPE
-    /** "Any kind": what the Assistant sends for a request it couldn't place ("play music on Prism" too). */
+    /** "Any kind": what the Assistant sends for a request it couldn't place ("play music on FernandoMusic" too). */
     const val FOCUS_ANY = "vnd.android.cursor.item/*"
 
     /** The request in [query] and the voice extras beside it (an intent's, or the media session's play-from-search). */
@@ -118,7 +118,7 @@ object VoiceSearch {
         }
     }
 
-    /** What was heard, without "on Prism" (when the Assistant leaves it in) or a leading "play". */
+    /** What was heard, without "on FernandoMusic" (when the Assistant leaves it in) or a leading "play". */
     private fun clean(s: String?): String {
         var t = s?.trim().orEmpty()
         if (t.isEmpty()) return t

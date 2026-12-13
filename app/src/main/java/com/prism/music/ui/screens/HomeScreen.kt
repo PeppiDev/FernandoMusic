@@ -835,7 +835,7 @@ private fun ContextLine() {
 }
 
 /**
- * "A new Prism is out" under the greeting, when there is one. Tapping it downloads the update and
+ * "A new FernandoMusic is out" under the greeting, when there is one. Tapping it downloads the update and
  * opens Android's installer (asking once for permission to install); × puts it off until the next.
  * Settings → Backup & about shows it too, [inSettings] (no ×: it's there because the listener asked), so an update
  * installs without Home (#201: with the Home tab turned off, About pointed at a banner that wasn't there).

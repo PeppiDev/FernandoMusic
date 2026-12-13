@@ -389,7 +389,7 @@ class MediaTree(private val c: AppContainer) {
             c.library.playlists.value.filterIsInstance<PlaylistItem>().filter { it.id != "LM" }
                 .map { OwnList(mixOrPlaylistId(it), it.title, it.subtitle, c.covers.art(it)) }
 
-    // ------------------------------------------------------------ Voice ("play … on Prism")
+    // ------------------------------------------------------------ Voice ("play … on FernandoMusic")
 
     /** What a voice request plays: the songs, where to start, and the queue's title. [radio]: one song, a radio after it. */
     data class VoicePick(val title: String, val songs: List<Song>, val start: Int = 0, val radio: Boolean = false)

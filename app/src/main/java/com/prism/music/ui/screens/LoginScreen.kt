@@ -247,7 +247,7 @@ fun LoginScreen(onDone: () -> Unit, onBack: () -> Unit, addAccount: Boolean = fa
 }
 
 /**
- * Signs in to Discord on Discord's own page, for "Listening to Prism" (Settings → Discord). Prism never sees the
+ * Signs in to Discord on Discord's own page, for "Listening to FernandoMusic" (Settings → Discord). Prism never sees the
  * password: once Discord's web app is open, it reads the session Discord keeps for that page, then leaves. When the
  * page can't load (no connection, or a network that blocks Discord, as some work and school ones do) it says so,
  * with Try again, rather than showing an empty page.

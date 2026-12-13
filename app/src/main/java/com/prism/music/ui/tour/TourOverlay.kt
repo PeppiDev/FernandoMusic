@@ -72,7 +72,7 @@ import kotlinx.coroutines.launch
 /**
  * What What's new shows: an opening page, then [steps] (the newest release's cards), the last of them ending with the
  * line "And [more] more things since you last looked" when older releases were skipped (it opens the Guide).
- * [welcome]: someone from before tours ("Welcome to the new Prism"). [start] is the page it opens at (0, the opening;
+ * [welcome]: someone from before tours ("Welcome to the new FernandoMusic"). [start] is the page it opens at (0, the opening;
  * after a "Show me", the card after the one it came from).
  */
 class TourPlan(val welcome: Boolean, val steps: List<TourStep>, val more: Int = 0, val start: Int = 0) {

@@ -85,7 +85,7 @@ data class TourStep(
     val kind: Kind = Kind.PLAIN,
     /**
      * 1.8.7.6 (plan-1.8.7.6 §4.1 S6, D5): the card ends with one line asking to support Prism, shown once per release and
-     * never with "I've supported Prism" on ([com.prism.music.ui.support.SupportWhatsNewLine]). Only on the last card of
+     * never with "I've supported FernandoMusic" on ([com.prism.music.ui.support.SupportWhatsNewLine]). Only on the last card of
      * a release's cards (`TourTest`).
      */
     val support: Boolean = false,

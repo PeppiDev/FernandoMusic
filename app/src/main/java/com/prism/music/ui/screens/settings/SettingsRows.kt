@@ -202,7 +202,7 @@ private fun RowFrame(
 /**
  * Row type 1, **Switch**: on or off; the whole row is the switch. [value] is an optional line under the title (the
  * state in words where on/off alone doesn't say it). [icon]: a small mark before the title (1.8.7.6: the heart beside
- * "I've supported Prism" while it is on).
+ * "I've supported FernandoMusic" while it is on).
  */
 @Composable
 fun SwitchRow(

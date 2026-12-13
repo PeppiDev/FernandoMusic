@@ -41,7 +41,7 @@ private data class BackupManifest(
     val downloads: List<Song> = emptyList(),
     /** The parts it holds ([BackupPart] names); null in backups made before 1.7.8, which hold everything. */
     val parts: List<String>? = null,
-    /** "Bring your Prism" (1.8.0): a phone's listening for a TV, merged in there, never restored as a backup. */
+    /** "Bring your FernandoMusic" (1.8.0): a phone's listening for a TV, merged in there, never restored as a backup. */
     val bring: Boolean = false,
 )
 
@@ -269,7 +269,7 @@ class Backup(private val c: AppContainer) {
         /** All a bundle may unpack to (its own size is held to [com.prism.music.connect.BringTransfer.MAX_BYTES]). */
         private const val BRING_UNPACKED_MAX = 128L * 1024 * 1024
 
-        /** A "Bring your Prism" bundle ([bringBundle]): the backup's manifest, marked as one, and its entries. */
+        /** A "Bring your FernandoMusic" bundle ([bringBundle]): the backup's manifest, marked as one, and its entries. */
         fun writeBring(out: java.io.OutputStream, content: BringContent, app: String) {
             val manifest = BackupManifest(
                 format = FORMAT, app = app, versionCode = BuildConfig.VERSION_CODE, versionName = BuildConfig.VERSION_NAME,
